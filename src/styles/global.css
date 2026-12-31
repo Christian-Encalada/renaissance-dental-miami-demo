@@ -1,0 +1,67 @@
+@import "tailwindcss";
+
+@theme {
+  --font-serif: "Fraunces", Georgia, Cambria, serif;
+  --font-sans: "Plus Jakarta Sans", -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+  --color-canvas: #faf9f6;
+  --color-surface: #ffffff;
+  --color-ink: #0f2928;
+  --color-muted: #4a605e;
+  --color-teal-deep: #0e6e6e;
+  --color-teal-soft: #e6f2f1;
+  --color-sand: #f3ede2;
+  --color-gold: #b88c4a;
+  --ease-craft: cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+:root {
+  color-scheme: light;
+  --ease-craft: cubic-bezier(0.22, 1, 0.36, 1);
+  --dur-micro: 160ms;
+  --dur-ui: 280ms;
+  --dur-reveal: 600ms;
+}
+
+html {
+  scroll-behavior: smooth;
+  background-color: var(--color-canvas);
+  color: var(--color-ink);
+  font-family: var(--font-sans);
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+}
+
+body {
+  overflow-x: hidden;
+  background-color: var(--color-canvas);
+  color: var(--color-ink);
+}
+
+section[id] {
+  scroll-margin-top: 5.5rem;
+}
+
+.tactile-link {
+  transition:
+    transform var(--dur-micro) var(--ease-craft),
+    background-color var(--dur-micro) var(--ease-craft),
+    color var(--dur-micro) var(--ease-craft),
+    border-color var(--dur-micro) var(--ease-craft);
+}
+
+.tactile-link:active {
+  transform: scale(0.97);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+  }
+}
